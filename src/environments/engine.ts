@@ -17,6 +17,15 @@ interface Running {
   mode: EnvMode; quality: EnvQuality; t: number; last: number; frames: number; visible: boolean; disposed: boolean; io: IntersectionObserver; ro: ResizeObserver; fpsAvg: number; dirty: boolean;
 }
 const live = new Set<Running>(); let raf = 0;
+// Shared input for parallax and scroll storytelling: one set of passive listeners for every scene, eased so nothing jumps.
+const rawIn = { px: 0, py: 0, scroll: 0 }; let inputBound = false;
+function bindInput() {
+  if (inputBound || typeof window === 'undefined') return; inputBound = true;
+  window.addEventListener('pointermove', (e) => { rawIn.px = (e.clientX / Math.max(1, innerWidth)) * 2 - 1; rawIn.py = (e.clientY / Math.max(1, innerHeight)) * 2 - 1; }, { passive: true });
+  const sc = () => { const m = document.scrollingElement; const max = m ? m.scrollHeight - m.clientHeight : 0; rawIn.scroll = max > 0 && m ? Math.min(1, Math.max(0, m.scrollTop / max)) : 0; };
+  window.addEventListener('scroll', sc, { passive: true, capture: true }); sc();
+}
+function easeInput(r: Running) { const k = 0.08; const i = r.c.input; if (r.mode === 'still') { i.px = i.py = 0; i.scroll = rawIn.scroll; return; } i.px += (rawIn.px - i.px) * k; i.py += (rawIn.py - i.py) * k; i.scroll += (rawIn.scroll - i.scroll) * 0.12; }
 
 function size(r: Running) {
   const w = Math.max(1, r.canvas.clientWidth || window.innerWidth), h = Math.max(1, r.canvas.clientHeight || window.innerHeight);
@@ -26,7 +35,7 @@ function size(r: Running) {
 }
 function paint(r: Running, dt: number) {
   r.ctx.clearRect(0, 0, r.c.w, r.c.h); r.ctx.globalCompositeOperation = 'lighter';
-  r.scene.draw(r.t, dt); r.ctx.globalCompositeOperation = 'source-over'; r.frames++; r.dirty = false;
+  easeInput(r); r.scene.draw(r.t, dt); r.ctx.globalCompositeOperation = 'source-over'; r.frames++; r.dirty = false;
 }
 function wants(r: Running) { return !r.disposed && r.visible && r.mode !== 'still'; }
 function loop(now: number) {
@@ -48,7 +57,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { fo
 export function mountEnvironment(def: EnvDef, canvas: HTMLCanvasElement, o: { mode: EnvMode; quality: EnvQuality }): EnvHandle | null {
   const ctx = canvas.getContext('2d', { alpha: true }); if (!ctx) return null;
   const rand = mulberry(seedOf(def.id));
-  const c: EnvCtx = { ctx, w: 1, h: 1, mode: o.mode, quality: o.quality, density: DENSITY[o.quality] * (o.mode === 'calm' ? 0.7 : 1), rand };
+  const c: EnvCtx = { ctx, w: 1, h: 1, mode: o.mode, quality: o.quality, density: DENSITY[o.quality] * (o.mode === 'calm' ? 0.7 : 1), rand, input: { px: 0, py: 0, scroll: 0 } };
+  bindInput();
   const base = { def, canvas, ctx, c, mode: o.mode, quality: o.quality, t: 0, last: 0, frames: 0, visible: true, disposed: false, fpsAvg: 0, dirty: true } as Omit<Running, 'scene' | 'io' | 'ro'>;
   const r = base as Running;
   r.scene = def.create(c);

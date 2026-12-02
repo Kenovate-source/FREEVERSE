@@ -23,7 +23,7 @@ export async function loadPrincipal(db: Db, userId: string): Promise<Principal |
   const u = await db.get<{ id: string; status: UserStatus; handle: string | null; display_name: string | null; onboarding_completed_at: string | null }>(
     'SELECT id, status, handle, display_name, onboarding_completed_at FROM users WHERE id = $1', [userId]);
   if (!u) return null;
-  const roles = (await db.query<{ role: Role }>('SELECT role FROM role_grants WHERE user_id = $1 AND revoked_at IS NULL', [userId])).map((r) => r.role);
+  const roles = (await db.query<{ role: Role }>('SELECT role FROM role_grants WHERE user_id = $1 AND revoked_at IS NULL AND restricted_at IS NULL', [userId])).map((r) => r.role);
   const email = (await db.get<{ email: string | null }>('SELECT email FROM auth_identities WHERE user_id = $1 ORDER BY created_at LIMIT 1', [userId]))?.email ?? null;
   const levels = roles.map((r) => LEVEL_BY_ROLE[r]).filter((x): x is number => x !== undefined);
   return {

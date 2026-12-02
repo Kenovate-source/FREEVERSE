@@ -10,6 +10,8 @@ export interface EnvCtx {
   density: number;
   /** Seeded random generator: the same environment composes the same way every time. */
   rand(): number;
+  /** Shared input, eased by the engine and zero when motion is Off or Still: pointer -1..1 on both axes, and page scroll 0..1. Scenes use them for parallax and scroll storytelling. */
+  input: { px: number; py: number; scroll: number };
 }
 export interface EnvScene {
   /** t: seconds since mount (scaled by mode), dt: seconds since the last frame (scaled). */

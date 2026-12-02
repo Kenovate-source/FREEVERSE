@@ -10,7 +10,9 @@ import { Link } from '../lib/router';
 import { MotionRouteSync } from '../motion/react';
 import { recordVisit } from '../lib/visits';
 import { EnvironmentBackdrop } from '../features/EnvironmentBackdrop';
-import { envFor } from '../lib/env-map';
+import { envFor, ENV_STATUS } from '../lib/env-map';
+import { resolveVersion } from '../lib/env-meta';
+const resolveEnvId = (id: string) => resolveVersion(id).replace(/@v\d+$/, '');
 
 export function App() {
   const { status, me, perms, configError, retryConnection } = useSession();
@@ -31,7 +33,10 @@ export function App() {
   const el = <Page params={g.match.params} query={query} />;
   const sync = <MotionRouteSync routeId={g.match.route.id} path={path} />;
   if (g.match.route.public || g.match.route.id === 'eligibility' || g.match.route.id === 'onboarding') return <>{sync}{banner}{el}</>;
-  return <Shell backdrop={<EnvironmentBackdrop env={envFor(g.match.route.id, path)} />}>{sync}{banner}<div className="env-page" data-env={g.match.route.section ?? 'default'} key={g.match.route.id}>{el}</div></Shell>;
+  const env = envFor(g.match.route.id, path, { section: g.match.params.section, view: query.get('view') ?? undefined });
+  // A scene that meets the V-phase standard gets a clear stage above the content so the environment is actually seen (see .env-page[data-stage] in styles.css).
+  const stage = env && ENV_STATUS[resolveEnvId(env)] === 'designed' ? '' : undefined;
+  return <Shell backdrop={<EnvironmentBackdrop env={env} />}>{sync}{banner}<div className="env-page" data-env={g.match.route.section ?? 'default'} data-stage={stage} key={g.match.route.id}>{el}</div></Shell>;
 }
 function ConnectionBanner({ retry }: { retry: () => Promise<void> }) {
   const [busy, setBusy] = useState(false);

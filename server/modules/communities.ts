@@ -13,7 +13,7 @@ import type { Db } from '../db';
 const settingsPatch = z.object({ joinPolicy: z.enum(['open', 'approval']).optional(), postPolicy: z.enum(['members', 'moderators']).optional(), commentPolicy: z.enum(['members', 'moderators']).optional(), allowLinks: z.boolean().optional(), discoverable: z.boolean().optional(), pinnedNote: z.string().trim().max(400).nullable().optional() }).strict();
 const slugParam = z.string().regex(/^[a-z0-9-]{2,48}$/);
 
-export async function loadCommunities(db: Db, viewerId: string, where = '', params: unknown[] = [], limit = 100, order = 'ORDER BY member_count DESC, c.name'): Promise<CommunityView[]> {
+export async function loadCommunities(db: Db, viewerId: string, where = '', params: unknown[] = [], limit = 100, order = 'ORDER BY member_count DESC, c.name', now: Date = new Date()): Promise<CommunityView[]> {
   const rows = await db.query<any>(
     `SELECT c.*, (SELECT COUNT(*) FROM community_members m WHERE m.community_id = c.id) AS member_count,
             (SELECT COUNT(*) FROM posts p WHERE p.community_id = c.id AND p.status = 'published') AS post_count,
@@ -21,7 +21,7 @@ export async function loadCommunities(db: Db, viewerId: string, where = '', para
             cm.role AS my_role, cm.show_on_profile AS my_show,
             (SELECT r.status FROM community_join_requests r WHERE r.community_id = c.id AND r.user_id = $1) AS my_request
        FROM communities c LEFT JOIN community_members cm ON cm.community_id = c.id AND cm.user_id = $1
-      WHERE c.status = 'active' ${where} ${order} LIMIT ${limit}`, [viewerId, ...params, new Date(Date.now() - 30 * 86400_000).toISOString()]);
+      WHERE c.status = 'active' ${where} ${order} LIMIT ${limit}`, [viewerId, ...params, new Date(now.getTime() - 30 * 86400_000).toISOString()]);
   return rows.map((r) => ({
     id: r.id, slug: r.slug, name: r.name, description: r.description, category: r.category, accent: r.accent ?? null,
     allowAnonymous: bool(r.allow_anonymous), rules: json<string[]>(r.rules, []), isDemo: bool(r.is_demo),
@@ -73,7 +73,7 @@ export const communitiesModule: ModuleDef = {
       where.push('AND (c.discoverable = $' + (params.push(true) + 1) + ' OR cm.user_id IS NOT NULL)');
       if (c.query.anonymous) where.push('AND c.allow_anonymous = $' + (params.push(true) + 1));
       if (c.query.open) where.push("AND c.join_policy = 'open'");
-      let items = await loadCommunities(c.db, c.me.userId, where.join(' '), params, 200, c.query.sort === 'new' ? 'ORDER BY c.created_at DESC' : 'ORDER BY member_count DESC, c.name');
+      let items = await loadCommunities(c.db, c.me.userId, where.join(' '), params, 200, c.query.sort === 'new' ? 'ORDER BY c.created_at DESC' : 'ORDER BY member_count DESC, c.name', c.now());
       if (c.query.active) items = items.filter((i) => i.posts30d >= 3);
       if (c.query.size) items = items.filter((i) => (c.query.size === 'small' ? i.memberCount < 20 : c.query.size === 'medium' ? i.memberCount >= 20 && i.memberCount < 100 : i.memberCount >= 100));
       if (c.query.sort === 'active') items = [...items].sort((x, y) => y.posts30d - x.posts30d || y.memberCount - x.memberCount);
@@ -84,10 +84,10 @@ export const communitiesModule: ModuleDef = {
     router.get('/api/communities/:slug', { auth: 'active' }, async (c) => {
       const slug = slugParam.safeParse(c.params.slug);
       if (!slug.success) throw notFound('We couldn’t find that community.');
-      const [item] = await loadCommunities(c.db, c.me.userId, 'AND c.slug = $2', [slug.data], 1);
+      const [item] = await loadCommunities(c.db, c.me.userId, 'AND c.slug = $2', [slug.data], 1, undefined, c.now());
       if (!item) throw notFound('We couldn’t find that community.');
       // Health indicators are counted from real activity in the last 30 days. Moderators also see their own queues.
-      const since = new Date(Date.now() - 30 * 86400_000).toISOString(); const n = async (sql: string, ...p: unknown[]) => Number((await c.db.get<{ n: number }>(sql, p))?.n ?? 0);
+      const since = new Date(c.now().getTime() - 30 * 86400_000).toISOString(); const n = async (sql: string, ...p: unknown[]) => Number((await c.db.get<{ n: number }>(sql, p))?.n ?? 0);
       const isMod = item.viewer.role === 'moderator' || c.can('moderation.queue.view');
       item.health = {
         posts30d: item.posts30d,
@@ -118,7 +118,7 @@ export const communitiesModule: ModuleDef = {
           [id, slug, c.body.name, c.body.description, c.body.category, s.config.anonymousPostingEnabled, c.body.rules, false, now, st.joinPolicy ?? 'open', st.postPolicy ?? 'members', st.commentPolicy ?? 'members', st.allowLinks ?? true, st.discoverable ?? true, st.pinnedNote ?? null, c.me.userId]);
         await t.run("INSERT INTO community_members (community_id, user_id, role, joined_at) VALUES ($1,$2,'moderator',$3)", [id, c.me.userId, now]);
       });
-      const [item] = await loadCommunities(c.db, c.me.userId, 'AND c.id = $2', [id], 1);
+      const [item] = await loadCommunities(c.db, c.me.userId, 'AND c.id = $2', [id], 1, undefined, c.now());
       return created({ community: item });
     });
 
@@ -170,7 +170,7 @@ export const communitiesModule: ModuleDef = {
         com.id, b.description ?? cur.description, b.rules ?? json<string[]>(cur.rules, []), b.category ?? cur.category, st.joinPolicy ?? cur.join_policy, st.postPolicy ?? cur.post_policy, st.commentPolicy ?? cur.comment_policy,
         st.allowLinks ?? bool(cur.allow_links), st.discoverable ?? bool(cur.discoverable), st.pinnedNote !== undefined ? st.pinnedNote : cur.pinned_note]);
       await audit(c.db, { actorId: c.me.userId, actorRole: 'community_moderator', action: 'community.settings_changed', targetType: 'community', targetId: com.id, meta: { fields: [...Object.keys(b).filter((k) => k !== 'settings'), ...Object.keys(st)] } }, c.now());
-      const [item] = await loadCommunities(c.db, c.me.userId, 'AND c.id = $2', [com.id], 1);
+      const [item] = await loadCommunities(c.db, c.me.userId, 'AND c.id = $2', [com.id], 1, undefined, c.now());
       return { community: item };
     });
     router.get('/api/communities/:slug/requests', { auth: 'active' }, async (c) => {

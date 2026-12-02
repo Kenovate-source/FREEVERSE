@@ -1,0 +1,1438 @@
+{
+ "generated": "2026-12-02T06:06:57.881Z",
+ "counts": {
+  "exempt": 11,
+  "designed": 12,
+  "none": 27,
+  "legacy": 33,
+  "inherited": 80,
+  "generic": 15
+ },
+ "total": 178,
+ "rows": [
+  {
+   "kind": "route",
+   "key": "landing",
+   "label": "FREEVERSE",
+   "path": "/",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "trust",
+   "label": "How trust works",
+   "path": "/trust",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "terms",
+   "label": "Terms of Service",
+   "path": "/terms",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "privacy",
+   "label": "Privacy Policy",
+   "path": "/privacy",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "rules",
+   "label": "Community rules",
+   "path": "/rules",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "signin",
+   "label": "Sign in",
+   "path": "/signin",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "signup",
+   "label": "Create account",
+   "path": "/signup",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "recover",
+   "label": "Reset password",
+   "path": "/recover",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "reset-password",
+   "label": "Choose a new password",
+   "path": "/reset-password",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "eligibility",
+   "label": "Confirm eligibility",
+   "path": "/eligibility",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "onboarding",
+   "label": "Welcome",
+   "path": "/onboarding",
+   "env": null,
+   "status": "exempt"
+  },
+  {
+   "kind": "route",
+   "key": "home",
+   "label": "Dashboard",
+   "path": "/home",
+   "env": "dashboard",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "feed",
+   "label": "Feed",
+   "path": "/feed",
+   "env": "feed",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "explore",
+   "label": "Explore",
+   "path": "/explore",
+   "env": "explore",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "search",
+   "label": "Search",
+   "path": "/search",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "communities",
+   "label": "Communities",
+   "path": "/communities",
+   "env": "communities",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "community",
+   "label": "Community",
+   "path": "/communities/sample",
+   "env": "communities",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "post",
+   "label": "Post",
+   "path": "/post/sample",
+   "env": "posts",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "member",
+   "label": "Profile",
+   "path": "/u/sample",
+   "env": "profile",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "messages",
+   "label": "Messages",
+   "path": "/messages",
+   "env": "messages",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "conversation",
+   "label": "Messages",
+   "path": "/messages/sample",
+   "env": "messages",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "notifications",
+   "label": "Notifications",
+   "path": "/notifications",
+   "env": "notifications",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "saved",
+   "label": "Saved",
+   "path": "/saved",
+   "env": "saved",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "learn",
+   "label": "Learn",
+   "path": "/learn",
+   "env": "learn",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "learn-item",
+   "label": "Learn",
+   "path": "/learn/sample",
+   "env": "learn",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "opportunities",
+   "label": "Opportunities",
+   "path": "/opportunities",
+   "env": "opportunities",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "opportunity",
+   "label": "Opportunity",
+   "path": "/opportunities/sample",
+   "env": "opportunities",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "mentors",
+   "label": "Mentors",
+   "path": "/mentors",
+   "env": "mentors",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "project",
+   "label": "Project",
+   "path": "/projects/sample",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "mentoring",
+   "label": "Mentoring requests",
+   "path": "/mentoring",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "mentoring-profile",
+   "label": "Become a mentor",
+   "path": "/mentoring/profile",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "mentoring-review",
+   "label": "Mentor applications",
+   "path": "/mentoring/review",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "events",
+   "label": "Events",
+   "path": "/events",
+   "env": "events",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "event",
+   "label": "Event",
+   "path": "/events/sample",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "nova",
+   "label": "Nova",
+   "path": "/ai",
+   "env": "nova",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "nova-chat",
+   "label": "Nova",
+   "path": "/ai/chat/sample",
+   "env": "nova",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "journal",
+   "label": "Journal",
+   "path": "/ai/journal",
+   "env": "nova",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "ai-preferences",
+   "label": "AI preferences",
+   "path": "/ai/preferences",
+   "env": "nova",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "goals",
+   "label": "Goals",
+   "path": "/ai/goals",
+   "env": "nova",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "habits",
+   "label": "Habits",
+   "path": "/ai/habits",
+   "env": "nova",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "council",
+   "label": "AI Council",
+   "path": "/ai/council",
+   "env": "council",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "council-agent",
+   "label": "AI Council",
+   "path": "/ai/council/atlas",
+   "env": "council",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "identities",
+   "label": "Your identities",
+   "path": "/identities",
+   "env": "identities",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "profile-edit",
+   "label": "Your profile",
+   "path": "/me/profile",
+   "env": "profile",
+   "status": "designed"
+  },
+  {
+   "kind": "route",
+   "key": "settings",
+   "label": "Settings",
+   "path": "/settings",
+   "env": "settings",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "universes",
+   "label": "Universes",
+   "path": "/universes",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "soon",
+   "label": "Coming soon",
+   "path": "/soon/calls",
+   "env": "calls",
+   "status": "legacy"
+  },
+  {
+   "kind": "route",
+   "key": "help",
+   "label": "Help & safety",
+   "path": "/help",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "suggestions",
+   "label": "Suggest an improvement",
+   "path": "/suggestions",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "polls",
+   "label": "Polls",
+   "path": "/polls",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "founder",
+   "label": "Founder Console",
+   "path": "/founder",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "governance",
+   "label": "Governance",
+   "path": "/governance",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "moderation",
+   "label": "Moderation",
+   "path": "/moderation",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "route",
+   "key": "moderation-case",
+   "label": "Moderation case",
+   "path": "/moderation/sample",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/account",
+   "label": "Account",
+   "path": "/settings/account",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/profile",
+   "label": "Profile & personalization",
+   "path": "/settings/profile",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/privacy",
+   "label": "Privacy & visibility",
+   "path": "/settings/privacy",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/security",
+   "label": "Security",
+   "path": "/settings/security",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/notifications",
+   "label": "Notifications",
+   "path": "/settings/notifications",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/messaging",
+   "label": "Messaging",
+   "path": "/settings/messaging",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/accessibility",
+   "label": "Accessibility & appearance",
+   "path": "/settings/accessibility",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/nova",
+   "label": "Nova & AI data",
+   "path": "/settings/nova",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/blocked",
+   "label": "Blocked & muted",
+   "path": "/settings/blocked",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/data",
+   "label": "Your data & account",
+   "path": "/settings/data",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings/help",
+   "label": "Help & support",
+   "path": "/settings/help",
+   "env": "settings",
+   "status": "inherited"
+  },
+  {
+   "kind": "settings section",
+   "key": "settings (index)",
+   "label": "Settings home",
+   "path": "/settings",
+   "env": "settings",
+   "status": "legacy"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/overview",
+   "label": "Overview",
+   "path": "/founder",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/ai",
+   "label": "Founder AI",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/decisions",
+   "label": "Decisions",
+   "path": "/founder/decisions",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/suggestions",
+   "label": "Suggestions",
+   "path": "/founder/suggestions",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/governance",
+   "label": "Governance",
+   "path": "/founder/governance",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/appointments",
+   "label": "Appointments & access",
+   "path": "/founder/appointments",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/polls",
+   "label": "Polls",
+   "path": "/founder/polls",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/access",
+   "label": "Access reviews",
+   "path": "/founder/access",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/communities",
+   "label": "Communities",
+   "path": "/founder/communities",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/universes",
+   "label": "Universes",
+   "path": "/founder/universes",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/council",
+   "label": "AI Council",
+   "path": "/founder/council",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/audit",
+   "label": "Audit log",
+   "path": "/founder/audit",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/constitution",
+   "label": "Constitution",
+   "path": "/founder/constitution",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder section",
+   "key": "founder/priorities",
+   "label": "Priorities",
+   "path": "/founder/priorities",
+   "env": null,
+   "status": "none"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#map",
+   "label": "Agent map",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#ask",
+   "label": "Ask",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#findings",
+   "label": "Findings",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#work",
+   "label": "Work",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#delegate",
+   "label": "Delegate",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#activity",
+   "label": "Agent activity",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#meetings",
+   "label": "Meetings",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#reports",
+   "label": "Reports",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#prepare",
+   "label": "Prepare a change",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "founder AI tab",
+   "key": "founder/ai#bounds",
+   "label": "Mode and boundaries",
+   "path": "/founder/ai",
+   "env": "founder-ai",
+   "status": "inherited"
+  },
+  {
+   "kind": "universe",
+   "key": "freeconnect",
+   "label": "FreeConnect",
+   "path": "/universes/freeconnect",
+   "env": "universe-freeconnect",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freelearn",
+   "label": "FreeLearn",
+   "path": "/universes/freelearn",
+   "env": "universe-freelearn",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freework",
+   "label": "FreeWork",
+   "path": "/universes/freework",
+   "env": "universe-freework",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freeai",
+   "label": "FreeAI",
+   "path": "/universes/freeai",
+   "env": "universe-freeai",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freeevents",
+   "label": "FreeEvents",
+   "path": "/universes/freeevents",
+   "env": "universe-freeevents",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freebuild",
+   "label": "FreeBuild",
+   "path": "/universes/freebuild",
+   "env": "universe-freebuild",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freemarket",
+   "label": "FreeMarket",
+   "path": "/universes/freemarket",
+   "env": "universe-freemarket",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freeresearch",
+   "label": "FreeResearch",
+   "path": "/universes/freeresearch",
+   "env": "universe-freeresearch",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freevolunteer",
+   "label": "FreeVolunteer",
+   "path": "/universes/freevolunteer",
+   "env": "universe-freevolunteer",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freehealth",
+   "label": "FreeHealth",
+   "path": "/universes/freehealth",
+   "env": "universe-freehealth",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freefinance",
+   "label": "FreeFinance",
+   "path": "/universes/freefinance",
+   "env": "universe-freefinance",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freemedia",
+   "label": "FreeMedia",
+   "path": "/universes/freemedia",
+   "env": "universe-freemedia",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freeentertainment",
+   "label": "FreeEntertainment",
+   "path": "/universes/freeentertainment",
+   "env": "universe-freeentertainment",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freelabs",
+   "label": "FreeLabs",
+   "path": "/universes/freelabs",
+   "env": "universe-freelabs",
+   "status": "generic"
+  },
+  {
+   "kind": "universe",
+   "key": "freeplay",
+   "label": "FreePlay",
+   "path": "/universes/freeplay",
+   "env": "universe-freeplay",
+   "status": "generic"
+  },
+  {
+   "kind": "identity space view",
+   "key": "student/workspace",
+   "label": "student: Study path",
+   "path": "/spaces/student?view=workspace",
+   "env": "space-student",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "student/tools",
+   "label": "student: Tools",
+   "path": "/spaces/student?view=tools",
+   "env": "space-student",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "student/entries",
+   "label": "student: Coursework",
+   "path": "/spaces/student?view=entries",
+   "env": "space-student",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "student/milestones",
+   "label": "student: Milestones",
+   "path": "/spaces/student?view=milestones",
+   "env": "space-student",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "student/go",
+   "label": "student: Learn & apply",
+   "path": "/spaces/student?view=go",
+   "env": "space-student",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "graduate/workspace",
+   "label": "graduate: Pathway",
+   "path": "/spaces/graduate?view=workspace",
+   "env": "space-graduate",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "graduate/tools",
+   "label": "graduate: Tools",
+   "path": "/spaces/graduate?view=tools",
+   "env": "space-graduate",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "graduate/entries",
+   "label": "graduate: Portfolio & credentials",
+   "path": "/spaces/graduate?view=entries",
+   "env": "space-graduate",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "graduate/milestones",
+   "label": "graduate: Milestones",
+   "path": "/spaces/graduate?view=milestones",
+   "env": "space-graduate",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "graduate/go",
+   "label": "graduate: Opportunities",
+   "path": "/spaces/graduate?view=go",
+   "env": "space-graduate",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "researcher/workspace",
+   "label": "researcher: Desk",
+   "path": "/spaces/researcher?view=workspace",
+   "env": "space-researcher",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "researcher/tools",
+   "label": "researcher: Tools",
+   "path": "/spaces/researcher?view=tools",
+   "env": "space-researcher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "researcher/entries",
+   "label": "researcher: Outputs",
+   "path": "/spaces/researcher?view=entries",
+   "env": "space-researcher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "researcher/milestones",
+   "label": "researcher: Milestones",
+   "path": "/spaces/researcher?view=milestones",
+   "env": "space-researcher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "researcher/go",
+   "label": "researcher: Reading & funding",
+   "path": "/spaces/researcher?view=go",
+   "env": "space-researcher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "creator/workspace",
+   "label": "creator: Studio",
+   "path": "/spaces/creator?view=workspace",
+   "env": "space-creator",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "creator/tools",
+   "label": "creator: Tools",
+   "path": "/spaces/creator?view=tools",
+   "env": "space-creator",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "creator/entries",
+   "label": "creator: Showcase & projects",
+   "path": "/spaces/creator?view=entries",
+   "env": "space-creator",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "creator/milestones",
+   "label": "creator: Milestones",
+   "path": "/spaces/creator?view=milestones",
+   "env": "space-creator",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "creator/go",
+   "label": "creator: Challenges & community",
+   "path": "/spaces/creator?view=go",
+   "env": "space-creator",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "gamer/workspace",
+   "label": "gamer: Arena",
+   "path": "/spaces/gamer?view=workspace",
+   "env": "space-gamer",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "gamer/tools",
+   "label": "gamer: Loadout",
+   "path": "/spaces/gamer?view=tools",
+   "env": "space-gamer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "gamer/entries",
+   "label": "gamer: Highlights",
+   "path": "/spaces/gamer?view=entries",
+   "env": "space-gamer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "gamer/milestones",
+   "label": "gamer: Achievements",
+   "path": "/spaces/gamer?view=milestones",
+   "env": "space-gamer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "gamer/go",
+   "label": "gamer: Play & meet",
+   "path": "/spaces/gamer?view=go",
+   "env": "space-gamer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "professional/workspace",
+   "label": "professional: Lanes",
+   "path": "/spaces/professional?view=workspace",
+   "env": "space-professional",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "professional/tools",
+   "label": "professional: Tools",
+   "path": "/spaces/professional?view=tools",
+   "env": "space-professional",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "professional/entries",
+   "label": "professional: Experience & skills",
+   "path": "/spaces/professional?view=entries",
+   "env": "space-professional",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "professional/milestones",
+   "label": "professional: Milestones",
+   "path": "/spaces/professional?view=milestones",
+   "env": "space-professional",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "professional/go",
+   "label": "professional: Network & grow",
+   "path": "/spaces/professional?view=go",
+   "env": "space-professional",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "entrepreneur/workspace",
+   "label": "entrepreneur: Venture path",
+   "path": "/spaces/entrepreneur?view=workspace",
+   "env": "space-entrepreneur",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "entrepreneur/tools",
+   "label": "entrepreneur: Tools",
+   "path": "/spaces/entrepreneur?view=tools",
+   "env": "space-entrepreneur",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "entrepreneur/entries",
+   "label": "entrepreneur: Ventures",
+   "path": "/spaces/entrepreneur?view=entries",
+   "env": "space-entrepreneur",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "entrepreneur/milestones",
+   "label": "entrepreneur: Milestones",
+   "path": "/spaces/entrepreneur?view=milestones",
+   "env": "space-entrepreneur",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "entrepreneur/go",
+   "label": "entrepreneur: Funding & mentors",
+   "path": "/spaces/entrepreneur?view=go",
+   "env": "space-entrepreneur",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "developer/workspace",
+   "label": "developer: Workbench",
+   "path": "/spaces/developer?view=workspace",
+   "env": "space-developer",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "developer/tools",
+   "label": "developer: Tools",
+   "path": "/spaces/developer?view=tools",
+   "env": "space-developer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "developer/entries",
+   "label": "developer: Projects & contributions",
+   "path": "/spaces/developer?view=entries",
+   "env": "space-developer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "developer/milestones",
+   "label": "developer: Milestones",
+   "path": "/spaces/developer?view=milestones",
+   "env": "space-developer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "developer/go",
+   "label": "developer: Learn & hire",
+   "path": "/spaces/developer?view=go",
+   "env": "space-developer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "teacher/workspace",
+   "label": "teacher: Board",
+   "path": "/spaces/teacher?view=workspace",
+   "env": "space-teacher",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "teacher/tools",
+   "label": "teacher: Tools",
+   "path": "/spaces/teacher?view=tools",
+   "env": "space-teacher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "teacher/entries",
+   "label": "teacher: Resources & credentials",
+   "path": "/spaces/teacher?view=entries",
+   "env": "space-teacher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "teacher/milestones",
+   "label": "teacher: Milestones",
+   "path": "/spaces/teacher?view=milestones",
+   "env": "space-teacher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "teacher/go",
+   "label": "teacher: Events & communities",
+   "path": "/spaces/teacher?view=go",
+   "env": "space-teacher",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "mentor/workspace",
+   "label": "mentor: Board",
+   "path": "/spaces/mentor?view=workspace",
+   "env": "space-mentor",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "mentor/tools",
+   "label": "mentor: Tools",
+   "path": "/spaces/mentor?view=tools",
+   "env": "space-mentor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "mentor/entries",
+   "label": "mentor: Mentoring record",
+   "path": "/spaces/mentor?view=entries",
+   "env": "space-mentor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "mentor/milestones",
+   "label": "mentor: Milestones",
+   "path": "/spaces/mentor?view=milestones",
+   "env": "space-mentor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "mentor/go",
+   "label": "mentor: Directory & events",
+   "path": "/spaces/mentor?view=go",
+   "env": "space-mentor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "employer/workspace",
+   "label": "employer: Lanes",
+   "path": "/spaces/employer?view=workspace",
+   "env": "space-employer",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "employer/tools",
+   "label": "employer: Tools",
+   "path": "/spaces/employer?view=tools",
+   "env": "space-employer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "employer/entries",
+   "label": "employer: About us",
+   "path": "/spaces/employer?view=entries",
+   "env": "space-employer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "employer/go",
+   "label": "employer: Events & communities",
+   "path": "/spaces/employer?view=go",
+   "env": "space-employer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "investor/workspace",
+   "label": "investor: Portfolio path",
+   "path": "/spaces/investor?view=workspace",
+   "env": "space-investor",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "investor/tools",
+   "label": "investor: Tools",
+   "path": "/spaces/investor?view=tools",
+   "env": "space-investor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "investor/entries",
+   "label": "investor: Experience",
+   "path": "/spaces/investor?view=entries",
+   "env": "space-investor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "investor/go",
+   "label": "investor: Events & communities",
+   "path": "/spaces/investor?view=go",
+   "env": "space-investor",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "organization/workspace",
+   "label": "organization: Hub",
+   "path": "/spaces/organization?view=workspace",
+   "env": "space-organization",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "organization/tools",
+   "label": "organization: Tools",
+   "path": "/spaces/organization?view=tools",
+   "env": "space-organization",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "organization/entries",
+   "label": "organization: Projects & achievements",
+   "path": "/spaces/organization?view=entries",
+   "env": "space-organization",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "organization/milestones",
+   "label": "organization: Milestones",
+   "path": "/spaces/organization?view=milestones",
+   "env": "space-organization",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "organization/go",
+   "label": "organization: Programmes & events",
+   "path": "/spaces/organization?view=go",
+   "env": "space-organization",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "volunteer/workspace",
+   "label": "volunteer: Impact hub",
+   "path": "/spaces/volunteer?view=workspace",
+   "env": "space-volunteer",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "volunteer/tools",
+   "label": "volunteer: Tools",
+   "path": "/spaces/volunteer?view=tools",
+   "env": "space-volunteer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "volunteer/entries",
+   "label": "volunteer: Contributions",
+   "path": "/spaces/volunteer?view=entries",
+   "env": "space-volunteer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "volunteer/milestones",
+   "label": "volunteer: Milestones",
+   "path": "/spaces/volunteer?view=milestones",
+   "env": "space-volunteer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "volunteer/go",
+   "label": "volunteer: Opportunities & events",
+   "path": "/spaces/volunteer?view=go",
+   "env": "space-volunteer",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "community_leader/workspace",
+   "label": "community_leader: Gathering",
+   "path": "/spaces/community_leader?view=workspace",
+   "env": "space-community_leader",
+   "status": "legacy"
+  },
+  {
+   "kind": "identity space view",
+   "key": "community_leader/tools",
+   "label": "community_leader: Tools",
+   "path": "/spaces/community_leader?view=tools",
+   "env": "space-community_leader",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "community_leader/entries",
+   "label": "community_leader: Contributions",
+   "path": "/spaces/community_leader?view=entries",
+   "env": "space-community_leader",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "community_leader/milestones",
+   "label": "community_leader: Milestones",
+   "path": "/spaces/community_leader?view=milestones",
+   "env": "space-community_leader",
+   "status": "inherited"
+  },
+  {
+   "kind": "identity space view",
+   "key": "community_leader/go",
+   "label": "community_leader: Communities & learning",
+   "path": "/spaces/community_leader?view=go",
+   "env": "space-community_leader",
+   "status": "inherited"
+  }
+ ]
+}
