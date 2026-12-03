@@ -827,3 +827,12 @@ html[data-motion-level="less"] .ef-pulse, html[data-motion-level="less"] .ef-rip
 .bubble-tools { margin-top: 4px; gap: 2px; } .bubble-tools .btn { min-height: 44px; color: inherit; }
 .presence.on { color: #6ee7a8; font-weight: 600; }
 .msg-row { padding: 14px; }
+
+/* Stage: a designed environment gets a clear band above the content so the scene is seen, not just sensed behind cards. Only pages whose scene is
+   marked "designed" opt in (see ENV_STATUS), so redesigned pages change and nothing else does. */
+.env-page[data-stage] header.page-head:has(#page-title) { min-height: clamp(120px, 24vh, 260px); align-content: end; margin-bottom: 24px; position: relative; }
+.env-page[data-stage] header.page-head:has(#page-title)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 28px; background: linear-gradient(180deg, transparent, rgba(7, 10, 28, 0.35)); pointer-events: none; }
+html[data-env] .env-page[data-stage] .card { background: linear-gradient(180deg, rgba(18, 27, 71, 0.66), rgba(12, 19, 52, 0.86)); }
+@media (max-width: 640px) { .env-page[data-stage] header.page-head:has(#page-title) { min-height: clamp(96px, 18vh, 160px); } }
+/* A long action (the Founder command bar) wraps under the title on a narrow phone instead of pushing the page sideways. */
+.page-head .spread { flex-wrap: wrap; gap: 8px 12px; }

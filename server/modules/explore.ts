@@ -16,7 +16,7 @@ export const exploreModule: ModuleDef = {
       const tokens = new Set(interests.flatMap((k) => k.split('-')).filter((x) => x.length > 2));
       const overlap = (text: string) => [...tokens].filter((t) => text.toLowerCase().includes(t));
 
-      const comms = (await loadCommunities(c.db, me)).filter((x) => !x.viewer.member);
+      const comms = (await loadCommunities(c.db, me, '', [], 100, undefined, c.now())).filter((x) => !x.viewer.member);
       const communities = comms.map((x) => ({ x, hit: overlap(`${x.name} ${x.description} ${x.category}`) })).sort((a, b) => b.hit.length - a.hit.length || b.x.memberCount - a.x.memberCount).slice(0, 6)
         .map(({ x, hit }) => ({ community: x, why: hit.length ? `Matches your interest in ${hit.slice(0, 2).join(', ')}` : 'Popular with members' }));
 
