@@ -11,7 +11,7 @@ const base: MotionInputs = { osReduce: false, pref: 'full', reduceAll: false, we
 describe('envFor', () => {
   test('mapped routes get an environment, unmapped ones stay plain', () => {
     assert.equal(envFor('messages'), 'messages'); assert.equal(envFor('conversation'), 'messages'); assert.equal(envFor('council-agent'), 'council'); assert.equal(envFor('goals'), 'nova');
-    assert.equal(envFor('home'), null); assert.equal(envFor(null), null); assert.equal(envFor(undefined), null);
+    assert.equal(envFor('home'), 'dashboard'); assert.equal(envFor(null), null); assert.equal(envFor(undefined), null);
   });
   test('Calls is recognised by path', () => assert.equal(envFor('soon', '/soon/calls'), 'calls'));
 });

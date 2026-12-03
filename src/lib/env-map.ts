@@ -1,6 +1,7 @@
 // Which page environment a route gets. Only routes with a designed environment are listed; the rest stay plain until they are designed.
 // To give a page its own environment: add the file under src/environments/envs, register it in src/environments/index.ts, and map the route here.
 const BY_ROUTE: Record<string, string> = {
+  home: 'dashboard', feed: 'feed', explore: 'explore', learn: 'learn', 'learn-item': 'learn', opportunities: 'opportunities', opportunity: 'opportunities', mentors: 'mentors', events: 'events', identities: 'identities',
   messages: 'messages', conversation: 'messages',
   notifications: 'notifications', saved: 'saved',
   settings: 'settings', 'settings-section': 'settings',

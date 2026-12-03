@@ -833,6 +833,6 @@ html[data-motion-level="less"] .ef-pulse, html[data-motion-level="less"] .ef-rip
 .env-page[data-stage] header.page-head:has(#page-title) { min-height: clamp(120px, 24vh, 260px); align-content: end; margin-bottom: 24px; position: relative; }
 .env-page[data-stage] header.page-head:has(#page-title)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -12px; height: 28px; background: linear-gradient(180deg, transparent, rgba(7, 10, 28, 0.35)); pointer-events: none; }
 html[data-env] .env-page[data-stage] .card { background: linear-gradient(180deg, rgba(18, 27, 71, 0.66), rgba(12, 19, 52, 0.86)); }
-@media (max-width: 640px) { .env-page[data-stage] header.page-head:has(#page-title) { min-height: clamp(96px, 18vh, 160px); } }
+@media (max-width: 640px) { .env-page[data-stage] header.page-head:has(#page-title) { min-height: clamp(150px, 29vh, 250px); } }
 /* A long action (the Founder command bar) wraps under the title on a narrow phone instead of pushing the page sideways. */
 .page-head .spread { flex-wrap: wrap; gap: 8px 12px; }
