@@ -10,10 +10,19 @@ const BY_ROUTE: Record<string, string> = {
   council: 'council', 'council-agent': 'council',
   nova: 'nova', 'nova-chat': 'nova', journal: 'nova', goals: 'nova', habits: 'nova', 'ai-preferences': 'nova',
 };
-export function envFor(routeId: string | null | undefined, path = ''): string | null {
-  if (path.startsWith('/soon/calls')) return 'calls';
-  if (path === '/founder/ai' || path.startsWith('/founder/ai/')) return 'founder-ai';
-  const uv = /^\/universes\/([a-z]+)/.exec(path); if (uv) return `universe-${uv[1]}`;
-  const sp = /^\/spaces\/([a-z_]+)/.exec(path); if (sp) return `space-${sp[1]}`;
-  return routeId ? BY_ROUTE[routeId] ?? null : null;
+/** Section-level environments. A key is `<page>:<section or view>`; when a section has no scene of its own it uses the page's (and the inventory reports it as inherited). */
+const BY_SECTION: Record<string, string> = {};
+export interface EnvExtra { section?: string | undefined; view?: string | undefined }
+export interface EnvResolved { env: string | null; /** true when the destination has a scene of its own; false when it borrows the page's or has none */ exact: boolean }
+export function envResolve(routeId: string | null | undefined, path = '', extra: EnvExtra = {}): EnvResolved {
+  const key = (k: string | undefined) => (k && routeId ? BY_SECTION[`${routeId === 'founder' ? 'founder-section' : routeId}:${k}`] : undefined);
+  const own = path.startsWith('/founder/ai') ? key(extra.view) ?? key('ai') : key(extra.section) ?? key(extra.view);
+  if (own) return { env: own, exact: true };
+  if (path.startsWith('/soon/calls')) return { env: 'calls', exact: true };
+  if (path === '/founder/ai' || path.startsWith('/founder/ai/')) return { env: 'founder-ai', exact: false };
+  const uv = /^\/universes\/([a-z]+)/.exec(path); if (uv) return { env: `universe-${uv[1]}`, exact: true };
+  const sp = /^\/spaces\/([a-z_]+)/.exec(path); if (sp) return { env: `space-${sp[1]}`, exact: !extra.view || extra.view === 'workspace' };
+  const env = routeId ? BY_ROUTE[routeId] ?? null : null; return { env, exact: !!env && routeId !== 'settings-section' }; // a Settings section with no scene of its own only borrows the page's
 }
+export const envFor = (routeId: string | null | undefined, path = '', extra: EnvExtra = {}): string | null => envResolve(routeId, path, extra).env;
+export { ENV_STATUS, envMeta } from './env-meta';
