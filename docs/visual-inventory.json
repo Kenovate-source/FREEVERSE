@@ -1,9 +1,10 @@
 {
- "generated": "2026-11-28T21:06:58.713Z",
+ "generated": "2026-12-02T06:06:57.881Z",
  "counts": {
   "exempt": 11,
-  "none": 37,
-  "legacy": 35,
+  "designed": 12,
+  "none": 27,
+  "legacy": 33,
   "inherited": 80,
   "generic": 15
  },
@@ -102,24 +103,24 @@
    "key": "home",
    "label": "Dashboard",
    "path": "/home",
-   "env": null,
-   "status": "none"
+   "env": "dashboard",
+   "status": "designed"
   },
   {
    "kind": "route",
    "key": "feed",
    "label": "Feed",
    "path": "/feed",
-   "env": null,
-   "status": "none"
+   "env": "feed",
+   "status": "designed"
   },
   {
    "kind": "route",
    "key": "explore",
    "label": "Explore",
    "path": "/explore",
-   "env": null,
-   "status": "none"
+   "env": "explore",
+   "status": "designed"
   },
   {
    "kind": "route",
@@ -159,7 +160,7 @@
    "label": "Profile",
    "path": "/u/sample",
    "env": "profile",
-   "status": "legacy"
+   "status": "designed"
   },
   {
    "kind": "route",
@@ -198,40 +199,40 @@
    "key": "learn",
    "label": "Learn",
    "path": "/learn",
-   "env": null,
-   "status": "none"
+   "env": "learn",
+   "status": "designed"
   },
   {
    "kind": "route",
    "key": "learn-item",
    "label": "Learn",
    "path": "/learn/sample",
-   "env": null,
-   "status": "none"
+   "env": "learn",
+   "status": "designed"
   },
   {
    "kind": "route",
    "key": "opportunities",
    "label": "Opportunities",
    "path": "/opportunities",
-   "env": null,
-   "status": "none"
+   "env": "opportunities",
+   "status": "designed"
   },
   {
    "kind": "route",
    "key": "opportunity",
    "label": "Opportunity",
    "path": "/opportunities/sample",
-   "env": null,
-   "status": "none"
+   "env": "opportunities",
+   "status": "designed"
   },
   {
    "kind": "route",
    "key": "mentors",
    "label": "Mentors",
    "path": "/mentors",
-   "env": null,
-   "status": "none"
+   "env": "mentors",
+   "status": "designed"
   },
   {
    "kind": "route",
@@ -270,8 +271,8 @@
    "key": "events",
    "label": "Events",
    "path": "/events",
-   "env": null,
-   "status": "none"
+   "env": "events",
+   "status": "designed"
   },
   {
    "kind": "route",
@@ -350,8 +351,8 @@
    "key": "identities",
    "label": "Your identities",
    "path": "/identities",
-   "env": null,
-   "status": "none"
+   "env": "identities",
+   "status": "designed"
   },
   {
    "kind": "route",
@@ -359,7 +360,7 @@
    "label": "Your profile",
    "path": "/me/profile",
    "env": "profile",
-   "status": "legacy"
+   "status": "designed"
   },
   {
    "kind": "route",

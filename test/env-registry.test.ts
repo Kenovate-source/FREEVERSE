@@ -3,7 +3,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { ALL } from '../src/environments/registry';
 import { ENV_META, ENV_ACTIVE, resolveVersion } from '../src/lib/env-meta';
-import { envResolve } from '../src/lib/env-map';
+import { envResolve, envFor } from '../src/lib/env-map';
 import { ROUTES } from '../src/lib/routes';
 import { UNIVERSES } from '../shared/universes';
 import { SPACE_DESIGN } from '../shared/space-design';
@@ -64,4 +64,11 @@ describe('versioning and rollback', () => {
     finally { delete ENV_ACTIVE['universe-freelearn']; }
     assert.equal(resolveVersion('universe-freelearn'), 'universe-freelearn');
   });
+});
+
+describe('phase V2 core pages', () => {
+  const core: [string, string][] = [['home', 'dashboard'], ['feed', 'feed'], ['explore', 'explore'], ['learn', 'learn'], ['opportunities', 'opportunities'], ['mentors', 'mentors'], ['events', 'events'], ['identities', 'identities']];
+  test('each core page resolves to its own scene, and no two share one', () => { const ids = core.map(([r, e]) => { assert.equal(envFor(r), e); return e; }); assert.equal(new Set(ids).size, ids.length); });
+  test('the redesigned profile is switched on and the earlier scene is still registered for rollback', () => { assert.equal(resolveVersion('profile'), 'profile@v2'); assert.equal(resolveVersion('profile', true), 'profile'); const ids = ALL.map((e) => e.id); assert.ok(ids.includes('profile') && ids.includes('profile@v2')); });
+  test('every core scene is marked designed', () => { for (const id of ['dashboard', 'feed', 'explore', 'learn', 'opportunities', 'mentors', 'events', 'identities', 'profile']) assert.equal(ENV_META[id]?.status, 'designed', id); });
 });
